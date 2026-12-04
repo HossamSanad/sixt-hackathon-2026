@@ -18,6 +18,8 @@ Official feedback-round score (one public scenario): **4,112,935** profit.
 
 ## Approach
 
+![Pipeline: challenge data, demand forecast, scenario generator, value of each extra car, MIP optimiser, referee polish, evaluation, stress test, final plan](docs/pipeline.drawio.svg)
+
 1. **Diagnose before optimising.** Comparing need (bookings + forecast ÷ utilisation limit) with the current fleet showed the shape of the answer up front: the airport and fairgrounds stations hold far more cars than they use, downtown stations 3 km away are short, and premium has a large surplus.
 2. **A forecast that can be defended.** Four forecasting methods were back-tested on past fortnights; the simplest (station level × shared weekday shape by station type) had the lowest error (5.69 cars/cell/day vs. a 5.03 noise floor), so effort went into the decision, not the forecast.
 3. **Plan for uncertainty, not for one number.** 1,000 simulated fortnights (random level shift + Poisson arrivals per cell).
