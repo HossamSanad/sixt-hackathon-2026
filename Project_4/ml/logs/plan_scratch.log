@@ -1,0 +1,93 @@
+1. data, Level 0, ML forecast (ml/artifacts/forecast.npz)
+  S01 premium  2027-03-01  mine=(54, 0, 0, 379)  expected=(54, 0, 0, 379)  OK
+  S02 compact  2027-03-01  mine=(74, 0, 0, 74)  expected=(74, 0, 0, 74)  OK
+  S03 compact  2027-03-01  mine=(60, 0, 0, 60)  expected=(60, 0, 0, 60)  OK
+  S04 economy  2027-03-01  mine=(70, 0, 0, 70)  expected=(70, 0, 0, 70)  OK
+  S09 compact  2027-03-01  mine=(66, 0, 0, 66)  expected=(66, 0, 0, 66)  OK
+  S10 compact  2027-03-01  mine=(55, 0, 0, 55)  expected=(55, 0, 0, 55)  OK
+  S04 economy  2027-03-02  mine=(64, 1, 1, 70)  expected=(64, 1, 1, 70)  OK
+  S02 midsize  2027-03-08  mine=(24, 0, 1, 53)  expected=(24, 0, 1, 53)  OK
+  S09 compact  2027-03-08  mine=(20, 1, 2, 73)  expected=(20, 1, 2, 73)  OK
+  S04 economy  2027-03-10  mine=(15, 1, 3, 65)  expected=(15, 1, 3, 65)  OK
+   demand to come: ML 11,827 car-days (old forecast 11,956), spread alpha 0.0139
+2. value of each extra car, averaged over 1,000 futures drawn from the model
+3. per-category models (start for the joint model)
+    economy  status=Optimal    model objective=788,883
+    compact  status=Optimal    model objective=1,000,856
+    midsize  status=Optimal    model objective=777,136
+    premium  status=Optimal    model objective=951,814
+4. joint model with upgrades and trucks, 15 min
+    joint    warm start is worth 3,641,492 to the model
+    joint    status=TimeLimit  model objective=3,812,487  bound=3,840,104
+5. polish on the real rules, 25 min (300 training futures, seed 555)
+   polish start: training mean 4,018,600 on 300 futures
+   sweep 1: 'new tr S04->S09 midsize d4 +8' +1,446 (se 130) -> 4,020,046 [21s]
+   sweep 2: 'new tr S06->S10 premium d2 +4' +1,332 (se 74) -> 4,021,379 [43s]
+   sweep 3: 'new tr S01->S04 premium d3 +8' +1,305 (se 104) -> 4,022,683 [64s]
+   sweep 4: 'tr S04->S06 economy d8 -1' +1,182 (se 12) -> 4,023,865 [85s]
+   sweep 5: 'add S10 compact d5 -4' +961 (se 48) -> 4,024,826 [105s]
+   sweep 6: 'add S09 compact d5 -4' +922 (se 53) -> 4,025,748 [127s]
+   sweep 7: 'new tr S03->S09 midsize d3 +8' +945 (se 153) -> 4,026,693 [147s]
+   sweep 8: 'add S09 compact d6 -4' +1,268 (se 51) -> 4,027,961 [169s]
+   sweep 9: 'new tr S05->S03 premium d1 +8' +934 (se 123) -> 4,028,895 [191s]
+   sweep 10: 'tr S07->S03 compact d4 -1' +792 (se 16) -> 4,029,687 [216s]
+   sweep 11: 'tr S06->S07 compact d4 -2' +767 (se 40) -> 4,030,454 [238s]
+   sweep 12: 'tr S06->S09 economy d1 +4' +848 (se 70) -> 4,031,302 [260s]
+   sweep 13: 'tr S06->S08 compact d1 -4' +716 (se 72) -> 4,032,018 [282s]
+   sweep 14: 'tr S01->S08 midsize d6 +4' +1,266 (se 50) -> 4,033,284 [304s]
+   sweep 15: 'add S10 compact d5 -4' +707 (se 50) -> 4,033,992 [324s]
+   sweep 16: 'new tr S03->S10 midsize d2 +8' +1,109 (se 146) -> 4,035,100 [346s]
+   sweep 17: 'add S10 compact d5 -4' +1,218 (se 47) -> 4,036,318 [367s]
+   sweep 18: 'tr S05->S04 compact d3->d4' +676 (se 7) -> 4,036,994 [388s]
+   sweep 19: 'rem S05 compact d1 -4' +669 (se 22) -> 4,037,664 [409s]
+   sweep 20: 'add S09 compact d5 -2' +624 (se 27) -> 4,038,288 [431s]
+   sweep 21: 'tr S05->S02 economy d3->d2' +546 (se 0) -> 4,038,834 [452s]
+   sweep 22: 'tr S02->S05 economy d8 -4' +514 (se 30) -> 4,039,348 [473s]
+   sweep 23: 'tr S05->S02 economy d1 -4' +852 (se 40) -> 4,040,200 [494s]
+   sweep 24: 'new tr S06->S10 economy d2 +2' +510 (se 38) -> 4,040,710 [515s]
+   sweep 25: 'add S10 compact d5 -2' +511 (se 25) -> 4,041,221 [536s]
+   sweep 26: 'tr S01->S04 economy d4 +2' +503 (se 32) -> 4,041,725 [557s]
+   sweep 27: 'add S09 compact d6 -2' +458 (se 26) -> 4,042,183 [578s]
+   sweep 28: 'new tr S02->S03 premium d4 +4' +397 (se 72) -> 4,042,580 [600s]
+   sweep 29: 'tr S06->S08 economy d5->d4' +391 (se 25) -> 4,042,971 [621s]
+   sweep 30: 'tr S06->S08 midsize d4 +1' +449 (se 17) -> 4,043,420 [642s]
+   sweep 31: 'tr S04->S03 economy d3 -2' +388 (se 25) -> 4,043,808 [663s]
+   sweep 32: 'tr S05->S02 midsize d6 -1' +363 (se 13) -> 4,044,171 [683s]
+   sweep 33: 'tr S05->S04 compact d6 -1' +356 (se 10) -> 4,044,527 [703s]
+   sweep 34: 'tr S02->S08 economy d8 -4' +343 (se 38) -> 4,044,871 [723s]
+   sweep 35: 'tr S04->S03 midsize d4 -2' +312 (se 33) -> 4,045,183 [742s]
+   sweep 36: 'new tr S04->S10 midsize d10 +8' +361 (se 110) -> 4,045,543 [762s]
+   sweep 37: 'tr S05->S04 compact d1 +2' +309 (se 22) -> 4,045,852 [782s]
+   sweep 38: 'add S10 compact d5 -1' +304 (se 12) -> 4,046,156 [801s]
+   sweep 39: 'tr S05->S02 economy d1 -1' +300 (se 10) -> 4,046,456 [821s]
+   sweep 40: 'tr S01->S04 economy d3->d2' +291 (se 0) -> 4,046,747 [841s]
+   sweep 41: 'tr S06->S07 midsize d12 +4' +282 (se 37) -> 4,047,029 [861s]
+   sweep 42: 'tr S08->S07 compact d6 -1' +295 (se 14) -> 4,047,324 [880s]
+   sweep 43: no move passes the test; stop
+6. check on futures never used above
+-- world: ml
+            plan  valid  on_forecast      mean    se  added  removed  transferred  transfer_cost
+      ml_scratch   True    4,100,871 4,048,195 3,045      0      185          780        102,799
+ hackathon final   True    4,093,907 4,043,231 3,048     28      220          751         90,544
+ml_scratch_model   True    4,069,136 4,019,837 3,067     27      189          733        102,033
+           start   True    3,883,252 3,835,020 2,697    103      219          408         43,851
+        baseline   True    3,125,097 3,096,754 2,284     96        0            0              0
+      do-nothing   True    3,027,492 3,002,283 2,178      0        0            0              0
+-- world: structural
+            plan  valid  on_forecast      mean    se  added  removed  transferred  transfer_cost
+      ml_scratch   True    4,100,871 4,062,131 2,876      0      185          780        102,799
+ hackathon final   True    4,093,907 4,061,899 2,835     28      220          751         90,544
+ml_scratch_model   True    4,069,136 4,033,952 2,872     27      189          733        102,033
+           start   True    3,883,252 3,840,808 2,580    103      219          408         43,851
+        baseline   True    3,125,097 3,102,248 2,171     96        0            0              0
+      do-nothing   True    3,027,492 3,002,487 2,074      0        0            0              0
+-- world: old
+            plan  valid  on_forecast      mean    se  added  removed  transferred  transfer_cost
+ hackathon final   True    4,093,907 4,106,636 2,878     28      220          751         90,544
+      ml_scratch   True    4,100,871 4,084,104 2,879      0      185          780        102,799
+ml_scratch_model   True    4,069,136 4,057,668 2,886     27      189          733        102,033
+           start   True    3,883,252 3,867,318 2,513    103      219          408         43,851
+        baseline   True    3,125,097 3,138,685 2,338     96        0            0              0
+      do-nothing   True    3,027,492 3,024,807 2,189      0        0            0              0
+
+Wrote ml/plans/ml_scratch.csv (123 rows) in 1847s. Not submitted.

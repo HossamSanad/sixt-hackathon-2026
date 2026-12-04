@@ -29,6 +29,17 @@ All variants are compared on the same 100 held-out futures (common random number
 
 **Final plan:** adds 28 cars, removes 220 (midsize and premium at their caps), and makes 751 transfers, 99 % by truck.
 
+## Follow-up: a trained demand model
+
+After the hackathon I replaced the hand-made forecast with a model trained on the reservation history
+(LightGBM on top of a pickup-process forecast, with a fitted spread). On held-out fortnights it cuts the forecast
+error from 5.69 to 3.98 cars per cell and day, and the plan rebuilt from it scores 8–39 k above the submitted
+plan on my local scorer, depending on which demand model generates the futures. The old forecast
+subtracted bookings on file from the average load, which leaks their randomness into the forecast; the new model
+learns the pickup process itself (who picks up when, how late they book, how long they stay) and reaches the
+noise floor of the data. The trees on top add nothing measurable, and the write-up says so. Data analysis, backtests and
+limits: [`Project_4/ml/REPORT.md`](Project_4/ml/REPORT.md).
+
 ## Tech
 
 Python · pandas · pandera (data validation) · PuLP / CBC (mixed-integer programming) · Monte-Carlo simulation

@@ -1,0 +1,81 @@
+1. data, Level 0, ML forecast (ml/artifacts/forecast.npz)
+  S01 premium  2027-03-01  mine=(54, 0, 0, 379)  expected=(54, 0, 0, 379)  OK
+  S02 compact  2027-03-01  mine=(74, 0, 0, 74)  expected=(74, 0, 0, 74)  OK
+  S03 compact  2027-03-01  mine=(60, 0, 0, 60)  expected=(60, 0, 0, 60)  OK
+  S04 economy  2027-03-01  mine=(70, 0, 0, 70)  expected=(70, 0, 0, 70)  OK
+  S09 compact  2027-03-01  mine=(66, 0, 0, 66)  expected=(66, 0, 0, 66)  OK
+  S10 compact  2027-03-01  mine=(55, 0, 0, 55)  expected=(55, 0, 0, 55)  OK
+  S04 economy  2027-03-02  mine=(64, 1, 1, 70)  expected=(64, 1, 1, 70)  OK
+  S02 midsize  2027-03-08  mine=(24, 0, 1, 53)  expected=(24, 0, 1, 53)  OK
+  S09 compact  2027-03-08  mine=(20, 1, 2, 73)  expected=(20, 1, 2, 73)  OK
+  S04 economy  2027-03-10  mine=(15, 1, 3, 65)  expected=(15, 1, 3, 65)  OK
+   demand to come: ML 11,827 car-days (old forecast 11,956), spread alpha 0.0139
+2. value of each extra car, averaged over 1,000 futures drawn from the model
+3. start from plans/final.csv
+4. joint model with upgrades and trucks, 15 min
+    joint    warm start is worth 3,853,721 to the model
+    joint    status=TimeLimit  model objective=3,864,835  bound=3,894,293
+5. polish on the real rules, 25 min (300 training futures, seed 555)
+   polish start: training mean 4,047,818 on 300 futures
+   sweep 1: 'new tr S09->S10 midsize d4 +8' +2,889 (se 159) -> 4,050,706 [26s]
+   sweep 2: 'new tr S10->S09 premium d3 +8' +3,590 (se 154) -> 4,054,296 [48s]
+   sweep 3: 'new tr S09->S10 midsize d3 +8' +2,476 (se 156) -> 4,056,772 [67s]
+   sweep 4: 'tr S05->S10 midsize d2->d3' +1,924 (se 0) -> 4,058,696 [88s]
+   sweep 5: 'new tr S06->S09 premium d3 +4' +1,645 (se 94) -> 4,060,341 [107s]
+   sweep 6: 'tr S08->S07 compact d2 -4' +1,478 (se 59) -> 4,061,819 [127s]
+   sweep 7: 'tr S06->S10 economy d3 -1' +1,148 (se 18) -> 4,062,967 [146s]
+   sweep 8: 'tr S05->S09 midsize d2 -2' +1,132 (se 41) -> 4,064,098 [166s]
+   sweep 9: 'tr S05->S10 midsize d3 +2' +1,302 (se 33) -> 4,065,401 [185s]
+   sweep 10: 'tr S04->S02 economy d3 -4' +1,107 (se 51) -> 4,066,507 [205s]
+   sweep 11: 'tr S10->S09 premium d3 +4' +989 (se 97) -> 4,067,496 [225s]
+   sweep 12: 'new tr S09->S04 midsize d3 +8' +984 (se 156) -> 4,068,481 [247s]
+   sweep 13: 'new tr S01->S09 premium d1 +8' +892 (se 169) -> 4,069,373 [268s]
+   sweep 14: 'new tr S09->S10 midsize d5 +2' +995 (se 36) -> 4,070,368 [289s]
+   sweep 15: 'tr S01->S02 premium d5 -4' +922 (se 80) -> 4,071,290 [309s]
+   sweep 16: 'new tr S01->S04 economy d5 +4' +706 (se 54) -> 4,071,996 [329s]
+   sweep 17: 'tr S02->S04 midsize d4->d3' +638 (se 17) -> 4,072,634 [349s]
+   sweep 18: 'tr S05->S02 compact d3 -4' +596 (se 45) -> 4,073,230 [369s]
+   sweep 19: 'tr S06->S09 economy d1 +2' +584 (se 34) -> 4,073,814 [389s]
+   sweep 20: 'tr S04->S05 compact d8 -2' +541 (se 20) -> 4,074,355 [410s]
+   sweep 21: 'tr S09->S10 compact d9 -4' +510 (se 51) -> 4,074,864 [430s]
+   sweep 22: 'tr S09->S10 midsize d5 +1' +508 (se 19) -> 4,075,373 [450s]
+   sweep 23: 'tr S01->S04 economy d11->d12' +492 (se 32) -> 4,075,864 [470s]
+   sweep 24: 'add S09 economy d5 -4' +444 (se 39) -> 4,076,308 [490s]
+   sweep 25: 'tr S05->S03 compact d2 -1' +437 (se 14) -> 4,076,745 [510s]
+   sweep 26: 'new tr S04->S02 compact d10 +8' +380 (se 82) -> 4,077,125 [530s]
+   sweep 27: 'tr S04->S03 compact d12 -4' +469 (se 39) -> 4,077,594 [549s]
+   sweep 28: 'tr S04->S02 economy d3 -2' +396 (se 24) -> 4,077,990 [568s]
+   sweep 29: 'tr S09->S10 compact d9 -2' +379 (se 26) -> 4,078,370 [588s]
+   sweep 30: 'tr S08->S10 midsize d3 +4' +457 (se 72) -> 4,078,827 [607s]
+   sweep 31: 'tr S05->S08 premium d1 +4' +871 (se 63) -> 4,079,698 [626s]
+   sweep 32: 'tr S08->S07 midsize d4 +1' +423 (se 18) -> 4,080,121 [647s]
+   sweep 33: 'tr S06->S08 midsize d12 -2' +319 (se 24) -> 4,080,439 [667s]
+   sweep 34: 'tr S05->S04 midsize d6 -1' +274 (se 14) -> 4,080,714 [686s]
+   sweep 35: no move passes the test; stop
+6. check on futures never used above
+-- world: ml
+           plan  valid  on_forecast      mean    se  added  removed  transferred  transfer_cost
+        ml_warm   True    4,138,763 4,081,454 2,955      4      220          837        105,716
+  ml_warm_model   True    4,101,461 4,049,245 2,976      8      220          798        109,719
+          start   True    4,093,907 4,043,231 3,048     28      220          751         90,544
+hackathon final   True    4,093,907 4,043,231 3,048     28      220          751         90,544
+       baseline   True    3,125,097 3,096,754 2,284     96        0            0              0
+     do-nothing   True    3,027,492 3,002,283 2,178      0        0            0              0
+-- world: structural
+           plan  valid  on_forecast      mean    se  added  removed  transferred  transfer_cost
+        ml_warm   True    4,138,763 4,095,443 2,811      4      220          837        105,716
+  ml_warm_model   True    4,101,461 4,062,935 2,843      8      220          798        109,719
+          start   True    4,093,907 4,061,899 2,835     28      220          751         90,544
+hackathon final   True    4,093,907 4,061,899 2,835     28      220          751         90,544
+       baseline   True    3,125,097 3,102,248 2,171     96        0            0              0
+     do-nothing   True    3,027,492 3,002,487 2,074      0        0            0              0
+-- world: old
+           plan  valid  on_forecast      mean    se  added  removed  transferred  transfer_cost
+        ml_warm   True    4,138,763 4,114,738 2,775      4      220          837        105,716
+          start   True    4,093,907 4,106,636 2,878     28      220          751         90,544
+hackathon final   True    4,093,907 4,106,636 2,878     28      220          751         90,544
+  ml_warm_model   True    4,101,461 4,085,126 2,838      8      220          798        109,719
+       baseline   True    3,125,097 3,138,685 2,338     96        0            0              0
+     do-nothing   True    3,027,492 3,024,807 2,189      0        0            0              0
+
+Wrote ml/plans/ml_warm.csv (119 rows) in 1609s. Not submitted.
